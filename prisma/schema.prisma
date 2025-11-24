@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model sistemas {
+  id              Int      @id @default(autoincrement())
+  nomeBuild       String   @unique
+  processador     String
+  placaVideo      String
+  ram             String
+  armazenamento   String
+  preco           Float
+  categoria       String
+  desempenho      String
+}
